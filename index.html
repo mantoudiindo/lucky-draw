@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>專屬領券抽好禮</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f3e8ff 0%, #fae8ff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15);
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.45rem;
+      color: #5b21b6;
+      margin: 0 0 6px 0;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 18px;
+    }
+    /* GIF 動畫展示區 */
+    .gif-stage {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 18px auto;
+      background: #faf5ff;
+      border: 2px dashed #d8b4fe;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .gif-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .step-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .step-badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: #6d28d9;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+    .step-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+    .input-group {
+      margin-bottom: 10px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #8b5cf6;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-coupon {
+      background: linear-gradient(90deg, #ec4899, #f43f5e);
+      color: white;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+    }
+    .btn-coupon.done {
+      background: #10b981;
+      box-shadow: none;
+    }
+    .btn-draw {
+      background: #d1d5db;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+    .btn-draw.ready {
+      background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.3);
+    }
+    #result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .res-win {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+    }
+    .res-lose {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #4b5563;
+    }
+    .prize-code {
+      display: inline-block;
+      margin: 6px 0;
+      padding: 6px 14px;
+      background: #ffffff;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #d97706;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎁 領券專屬天天抽</h1>
+  <div class="subtitle">完成領券任務即可抽獎，每人每日限抽 1 次</div>
+
+  <!-- 動態 GIF 顯示區 -->
+  <div class="gif-stage">
+    <img id="stage-img" src="idle.gif" alt="抽獎動畫" onerror="this.src='https://placehold.co/180x180/faf5ff/8b5cf6?text=Ready+GIF'">
+  </div>
+
+  <!-- 步驟 1：跳轉領券 -->
+  <div class="step-card">
+    <span class="step-badge">STEP 1</span>
+    <div class="step-title">前往指定頁面領取優惠券</div>
+    <button id="btn-coupon" class="btn btn-coupon">👉 點此前往領券（領完請返回）</button>
+  </div>
+
+  <!-- 步驟 2：填寫資料與抽籤 -->
+  <div class="step-card">
+    <span class="step-badge">STEP 2</span>
+    <div class="step-title">填寫資料進行抽籤（不可重複）</div>
+    <div class="input-group">
+      <label for="line-name">LINE 社群名稱</label>
+      <input type="text" id="line-name" placeholder="請輸入你在群裡的顯示名稱">
+    </div>
+    <div class="input-group">
+      <label for="shopee-id">蝦皮帳號</label>
+      <input type="text" id="shopee-id" placeholder="請輸入蝦皮帳號（英文/數字）">
+    </div>
+    <button id="btn-draw" class="btn btn-draw" disabled>🔒 請先完成上方領券動作</button>
+  </div>
+
+  <div id="result-box"></div>
+</div>
+
+<script>
+  // ====== 你的指定領券網址（已填入） ======
+  const TARGET_COUPON_URL = "https://s.shopee.tw/5fr2YgOHxL"; 
+
+  // ====== 請在下方引號內貼上你的 Apps Script 網址 ======
+  const GAS_API_URL = "請貼上你的AppsScript網址";
+  // ===================================================
+
+  const stageImg = document.getElementById('stage-img');
+  const btnCoupon = document.getElementById('btn-coupon');
+  const btnDraw = document.getElementById('btn-draw');
+  const lineNameInput = document.getElementById('line-name');
+  const shopeeIdInput = document.getElementById('shopee-id');
+  const resultBox = document.getElementById('result-box');
+
+  let leaveTimestamp = 0;
+  let couponCompleted = false;
+
+  // 預載 GIF 圖片避免切換延遲
+  ['idle.gif', 'opening.gif', 'win.gif', 'lose.gif'].forEach(file => {
+    const img = new Image();
+    img.src = file;
+  });
+
+  // 1. 點擊前往領券
+  btnCoupon.addEventListener('click', () => {
+    leaveTimestamp = Date.now();
+    window.open(TARGET_COUPON_URL, '_blank');
+  });
+
+  // 2. 偵測使用者從外部領券頁面返回
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && leaveTimestamp > 0 && !couponCompleted) {
+      const awaySeconds = (Date.now() - leaveTimestamp) / 1000;
+      if (awaySeconds >= 3) {
+        couponCompleted = true;
+        btnCoupon.classList.add('done');
+        btnCoupon.textContent = "✅ 已完成前往領券";
+        btnDraw.disabled = false;
+        btnDraw.classList.add('ready');
+        btnDraw.textContent = "🎉 立即抽籤！";
+      } else {
+        alert("請先前往領券頁面停留幾秒領券後，再回來抽獎喔！");
+      }
+    }
+  });
+
+  // 3. 執行抽籤
+  btnDraw.addEventListener('click', async () => {
+    const lineName = lineNameInput.value.trim();
+    const shopeeId = shopeeIdInput.value.trim();
+
+    if (!lineName || !shopeeId) {
+      alert("請完整輸入「LINE 社群名稱」與「蝦皮帳號」！");
+      return;
+    }
+
+    // 裝置本機防重複檢查（第一層阻擋）
+    const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+    if (localStorage.getItem('drawn_' + todayStr)) {
+      alert("這台手機/電腦今天已經抽過獎囉，明天再來吧！");
+      return;
+    }
+
+    // 鎖定按鈕並播放開獎中 GIF
+    btnDraw.disabled = true;
+    btnDraw.textContent = "🎲 命運轉動中...";
+    stageImg.src = `opening.gif?t=${Date.now()}`;
+
+    try {
+      // 同步發送請求到 Google 試算表後端，並至少播放 1.5 秒開獎動畫
+      const [response] = await Promise.all([
+        fetch(GAS_API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ lineName: lineName, shopeeId: shopeeId })
+        }),
+        new Promise(resolve => setTimeout(resolve, 1500))
+      ]);
+
+      const res = await response.json();
+      resultBox.style.display = 'block';
+
+      if (res.status === 'already_played') {
+        stageImg.src = `idle.gif?t=${Date.now()}`;
+        resultBox.className = 'res-lose';
+        resultBox.textContent = res.message;
+        btnDraw.textContent = "今日已達抽獎上限";
+      } else if (res.status === 'success') {
+        // 標記本機今日已抽過
+        localStorage.setItem('drawn_' + todayStr, 'true');
+        lineNameInput.disabled = true;
+        shopeeIdInput.disabled = true;
+
+        if (res.isWin) {
+          stageImg.src = `win.gif?t=${Date.now()}`;
+          resultBox.className = 'res-win';
+          resultBox.innerHTML = `
+            🎊 <strong>太幸運啦！恭喜中獎！</strong><br>
+            您的專屬兌獎序號：<br>
+            <span class="prize-code">${res.prizeCode}</span><br>
+            <small>請立即截圖此畫面（含社群名稱與序號）私訊兌獎！</small>
+          `;
+        } else {
+          stageImg.src = `lose.gif?t=${Date.now()}`;
+          resultBox.className = 'res-lose';
+          resultBox.innerHTML = `
+            😢 <strong>差一點點！今天沒有中獎</strong><br>
+            <small>別氣餒，明天領券還可以再來抽一次喔！</small>
+          `;
+        }
+        btnDraw.textContent = "今日已完成抽籤";
+      } else {
+        throw new Error(res.message || '發生錯誤');
+      }
+    } catch (err) {
+      stageImg.src = `idle.gif?t=${Date.now()}`;
+      alert("連線異常或資料有誤，請稍後再試！");
+      btnDraw.disabled = false;
+      btnDraw.textContent = "🎉 立即抽籤！";
+    }
+  });
+</script>
+
+</body>
+</html>
