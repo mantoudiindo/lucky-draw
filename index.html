@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日開運求籤筒</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #f3e8ff 0%, #fae8ff 100%); display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .container { background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px; padding: 24px 20px; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15); text-align: center; }
+    h1 { font-size: 1.45rem; color: #5b21b6; margin: 0 0 6px 0; }
+    .subtitle { font-size: 0.88rem; color: #6b7280; margin-bottom: 18px; }
+    .step-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; margin-bottom: 14px; text-align: left; }
+    .step-badge { display: inline-block; background: #ede9fe; color: #6d28d9; font-size: 0.78rem; font-weight: bold; padding: 3px 10px; border-radius: 99px; margin-bottom: 6px; }
+    .step-title { font-size: 0.95rem; font-weight: bold; color: #374151; margin-bottom: 12px; }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 0.85rem; color: #4b5563; margin-bottom: 4px; font-weight: 600; }
+    .input-group input { width: 100%; padding: 11px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 0.95rem; }
+    .input-group input:focus { outline: none; border-color: #8b5cf6; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: transform 0.15s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(90deg, #8b5cf6, #6d28d9); color: white; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25); }
+    .btn-pink { background: linear-gradient(90deg, #ec4899, #f43f5e); color: white; box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25); }
+    .btn:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; box-shadow: none; }
+    .shaker-box { padding: 16px 0; text-align: center; }
+    .tube-icon { font-size: 4.5rem; display: inline-block; user-select: none; }
+    .shaking { animation: shakeTube 0.4s infinite ease-in-out; }
+    @keyframes shakeTube { 0% { transform: rotate(0deg); } 25% { transform: rotate(-16deg) translateY(-4px); } 50% { transform: rotate(0deg); } 75% { transform: rotate(16deg) translateY(-4px); } 100% { transform: rotate(0deg); } }
+    .fortune-paper { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px; padding: 18px 14px; margin: 12px 0; text-align: center; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.15); }
+    .fortune-no { font-size: 0.85rem; font-weight: bold; color: #b45309; background: #fef3c7; display: inline-block; padding: 3px 12px; border-radius: 99px; margin-bottom: 6px; }
+    .fortune-title { font-size: 1.35rem; font-weight: 800; color: #92400e; margin: 4px 0 8px 0; }
+    .fortune-text { font-size: 1rem; color: #451a03; font-weight: 600; margin-bottom: 14px; }
+    .hint-text { font-size: 0.8rem; color: #9a3412; margin-top: 8px; }
+    .result-box { margin-top: 14px; padding: 16px; border-radius: 14px; font-size: 0.95rem; line-height: 1.6; text-align: center; }
+    .res-win { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
+    .res-lose { background: #f3f4f6; border: 1px solid #d1d5db; color: #4b5563; }
+    .prize-code { display: inline-block; margin: 6px 0; padding: 6px 14px; background: #ffffff; border-radius: 8px; font-size: 1.25rem; font-weight: 800; color: #d97706; letter-spacing: 1px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🎋 每日開運求籤筒</h1>
+  <div class="subtitle">求支專屬幸運籤，解籤立即揭曉今日好禮！</div>
+
+  <div id="step-1" class="step-card">
+    <span class="step-badge">STEP 1</span>
+    <div class="step-title">報上名來，準備求籤（每日限 1 次）</div>
+    <div class="input-group">
+      <label for="line-name">LINE 社群名稱</label>
+      <input type="text" id="line-name" placeholder="請輸入你在群裡的顯示名稱">
+    </div>
+    <div class="input-group">
+      <label for="shopee-id">蝦皮帳號</label>
+      <input type="text" id="shopee-id" placeholder="請輸入蝦皮帳號（英文/數字）">
+    </div>
+    <button id="btn-to-step2" class="btn btn-primary">下一步：進入求籤筒 👉</button>
+  </div>
+
+  <div id="step-2" class="step-card hidden">
+    <span class="step-badge">STEP 2</span>
+    <div class="step-title" style="text-align:center;">誠心點擊下方按鈕搖動籤筒！</div>
+    <div class="shaker-box"><div id="tube-icon" class="tube-icon">🎋</div></div>
+    <button id="btn-shake" class="btn btn-primary">🎲 搖一搖，抽出今日幸運籤！</button>
+  </div>
+
+  <div id="step-3" class="step-card hidden">
+    <span class="step-badge">STEP 3 · 解籤開獎</span>
+    <div class="fortune-paper">
+      <div id="f-no" class="fortune-no">第 01 籤</div>
+      <div id="f-title" class="fortune-title">荷包守門員</div>
+      <div id="f-text" class="fortune-text">財神說：買這件才叫省錢！</div>
+      <button id="btn-click-shopee" class="btn btn-pink">👉 偷看神明欽點省錢好物</button>
+      <div class="hint-text">✨ 點擊查看今日神明推薦好物並停留幾秒，返回頁面立即揭曉是否中獎！</div>
+    </div>
+  </div>
+
+  <div id="result-box" class="result-box hidden"></div>
+</div>
+
+<script>
+  // ====== 把剛剛複製的 /exec 網址貼在下面雙引號裡面 ======
+  const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwPPCeQKUGsKmh4NnSDVJRTBuAvShPESmkUxGXcRvueZMqs985Khszgi1l-GECPI8OQZg/exec";
+  // ======================================================
+
+  const step1 = document.getElementById('step-1'), step2 = document.getElementById('step-2'), step3 = document.getElementById('step-3'), resultBox = document.getElementById('result-box');
+  const lineNameInput = document.getElementById('line-name'), shopeeIdInput = document.getElementById('shopee-id');
+  const btnToStep2 = document.getElementById('btn-to-step2'), btnShake = document.getElementById('btn-shake'), tubeIcon = document.getElementById('tube-icon');
+  const fNo = document.getElementById('f-no'), fTitle = document.getElementById('f-title'), fText = document.getElementById('f-text'), btnClickShopee = document.getElementById('btn-click-shopee');
+
+  let currentStick = null, leaveTimestamp = 0, isRevealing = false, hasRevealed = false;
+
+  btnToStep2.addEventListener('click', () => {
+    const lineName = lineNameInput.value.trim(), shopeeId = shopeeIdInput.value.trim();
+    if (!lineName || !shopeeId) return alert("請完整輸入「LINE 社群名稱」與「蝦皮帳號」！");
+    if (!GAS_API_URL.startsWith("https://script.google.com/")) return alert("尚未設定正確的 Apps Script 網址，請檢查 GAS_API_URL！");
+    const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+    if (localStorage.getItem('lotto_done_' + todayStr)) return alert("這支手機/電腦今天已經完成求籤開獎囉，明天再來吧！");
+    step1.classList.add('hidden'); step2.classList.remove('hidden');
+  });
+
+  btnShake.addEventListener('click', async () => {
+    btnShake.disabled = true; btnShake.textContent = "🎋 誠心搖籤中..."; tubeIcon.classList.add('shaking');
+    const yesterdayStr = new Date(Date.now() - 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+    const yesterdayStickNo = localStorage.getItem('lotto_stick_' + yesterdayStr);
+    try {
+      const [response] = await Promise.all([
+        fetch(GAS_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'shake', lineName: lineNameInput.value.trim(), shopeeId: shopeeIdInput.value.trim(), excludeStickNo: yesterdayStickNo }) }),
+        new Promise(r => setTimeout(r, 1400))
+      ]);
+      const res = await response.json();
+      tubeIcon.classList.remove('shaking');
+      if (res.status === 'already_played') { alert(res.message); btnShake.textContent = "今日已達抽籤上限"; return; }
+      if (res.status === 'shaken' && res.stick) {
+        currentStick = res.stick;
+        fNo.textContent = `第 ${String(currentStick.no).padStart(2, '0')} 籤`;
+        fTitle.textContent = currentStick.title;
+        fText.textContent = `「${currentStick.text}」`;
+        btnClickShopee.textContent = currentStick.btnText;
+        step2.classList.add('hidden'); step3.classList.remove('hidden');
+      } else throw new Error(res.message || '抽籤失敗');
+    } catch (err) {
+      tubeIcon.classList.remove('shaking'); alert("發生錯誤：" + err.message); btnShake.disabled = false; btnShake.textContent = "🎲 搖一搖，抽出今日幸運籤！";
+    }
+  });
+
+  btnClickShopee.addEventListener('click', () => { if (!currentStick) return; leaveTimestamp = Date.now(); window.open(currentStick.url, '_blank'); });
+
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'visible' && leaveTimestamp > 0 && !hasRevealed && !isRevealing) {
+      if ((Date.now() - leaveTimestamp) / 1000 < 4) { leaveTimestamp = 0; return alert("神明還沒看清楚你的誠意喔！請點擊按鈕前往好物頁面逛滿 4 秒再回來解籤！"); }
+      isRevealing = true; btnClickShopee.disabled = true; btnClickShopee.textContent = "🔮 解籤開獎中，請稍候...";
+      try {
+        const response = await fetch(GAS_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'reveal', lineName: lineNameInput.value.trim(), shopeeId: shopeeIdInput.value.trim() }) });
+        const res = await response.json();
+        hasRevealed = true;
+        const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+        localStorage.setItem('lotto_done_' + todayStr, 'true'); localStorage.setItem('lotto_stick_' + todayStr, String(currentStick.no));
+        btnClickShopee.textContent = "✅ 已完成解籤"; resultBox.classList.remove('hidden');
+        if (res.status === 'already_played') { resultBox.className = 'result-box res-lose'; resultBox.textContent = res.message; }
+        else if (res.status === 'revealed') {
+          if (res.isWin) {
+            resultBox.className = 'result-box res-win';
+            resultBox.innerHTML = `🎊 <strong>太神啦！恭喜獲得今日幸運大獎！</strong><br>您的專屬兌獎序號：<br><span class="prize-code">${res.prizeCode}</span><br><small>請立即截圖此畫面（含社群名稱與序號）私訊兌獎！</small>`;
+          } else {
+            resultBox.className = 'result-box res-lose';
+            resultBox.innerHTML = `🧧 <strong>好運加持！今日雖然沒有抽中實體獎</strong><br><small>別氣餒，明天再來求一支新籤，好運隨時降臨！</small>`;
+          }
+        } else throw new Error(res.message || '開獎異常');
+      } catch (err) {
+        isRevealing = false; btnClickShopee.disabled = false; btnClickShopee.textContent = currentStick.btnText; alert("開獎連線異常，請再試一次：" + err.message);
+      }
+    }
+  });
+</script>
+</body>
+</html>
