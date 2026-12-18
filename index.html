@@ -147,7 +147,7 @@
         btnClickShopee.textContent = "✅ 已完成解籤"; resultBox.classList.remove('hidden');
         if (res.status === 'already_played') { resultBox.className = 'result-box res-lose'; resultBox.textContent = res.message; }
         else if (res.status === 'revealed') {
-        if (res.isWin) {
+if (res.isWin) {
             const lineNameVal = lineNameInput.value.trim();
             const shopeeIdVal = shopeeIdInput.value.trim();
             resultBox.className = 'result-box res-win';
