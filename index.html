@@ -158,13 +158,12 @@
                 <div><strong>LINE 社群名稱：</strong>${lineNameVal}</div>
                 <div style="margin-top: 4px;"><strong>蝦皮帳號：</strong>${shopeeIdVal}</div>
               </div>
-              <small style="display: block; margin-top: 8px; font-weight: 600;">請截圖此畫面，聊聊饅頭領小驚喜！僅限當日有效</small>
+             <small style="display: block; margin-top: 8px; font-weight: 600;">請截圖此畫面，聊聊饅頭領小驚喜！僅限當日有效</small>
             `;
           } else {
-          } else {
-            resultBox.className = 'result-box res-lose';
-            resultBox.innerHTML = `🧧 <strong>好運加持！今日雖然沒有抽中實體獎</strong><br><small>別氣餒，明天再來求一支新籤，好運隨時降臨！</small>`;
-          }
+         resultBox.className = 'result-box res-lose';
+         resultBox.innerHTML = `🧧 <strong>好運加持！今日雖然沒有抽中實體獎</strong><br><small>別氣餒，明天再來求一支新籤，好運隨時降臨！</small>`;
+       }
         } else throw new Error(res.message || '開獎異常');
       } catch (err) {
         isRevealing = false; btnClickShopee.disabled = false; btnClickShopee.textContent = currentStick.btnText; alert("開獎連線異常，請再試一次：" + err.message);
