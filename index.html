@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>每日開運求籤筒</title>
+  <title>每日靈驗求籤筒</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #f3e8ff 0%, #fae8ff 100%); display: flex; justify-content: center; align-items: center; padding: 16px; }
-    .container { background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px; padding: 24px 20px; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15); text-align: center; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #f3e8ff 0%, #fae8ff 100%); display: flex; justify-content: center; align-items: center; padding: 24px 16px; }
+    .container { position: relative; background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px; padding: 24px 20px; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15); text-align: center; }
+    .corner-sticker { position: absolute; top: -18px; right: -12px; width: 65px; height: auto; pointer-events: none; z-index: 10; }
+    .top-mascot { width: 85px; height: auto; margin-bottom: 6px; display: inline-block; }
     h1 { font-size: 1.45rem; color: #5b21b6; margin: 0 0 6px 0; }
-    .subtitle { font-size: 0.88rem; color: #6b7280; margin-bottom: 18px; }
+    .subtitle { font-size: 0.88rem; color: #6b7280; margin-bottom: 18px; line-height: 1.5; }
     .step-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; margin-bottom: 14px; text-align: left; }
     .step-badge { display: inline-block; background: #ede9fe; color: #6d28d9; font-size: 0.78rem; font-weight: bold; padding: 3px 10px; border-radius: 99px; margin-bottom: 6px; }
     .step-title { font-size: 0.95rem; font-weight: bold; color: #374151; margin-bottom: 12px; }
@@ -40,8 +42,14 @@
 </head>
 <body>
 <div class="container">
-  <h1>🎋 每日開運求籤筒</h1>
-  <div class="subtitle">求支專屬幸運籤，解籤立即揭曉今日好禮！</div>
+  <!-- 右上角裝飾貼紙（若尚未上傳圖片會自動隱藏，不影響版面） -->
+  <img src="sticker.png" alt="裝飾貼紙" class="corner-sticker" onerror="this.style.display='none'">
+
+  <!-- 標題上方可愛小圖（若尚未上傳圖片會自動隱藏，不影響版面） -->
+  <img src="mascot.png" alt="可愛小圖" class="top-mascot" onerror="this.style.display='none'">
+
+  <h1>🎋 每日靈驗求籤筒</h1>
+  <div class="subtitle">準不準我不知道，但抽完籤有獎可以抽！快來試試你的歐氣～</div>
 
   <div id="step-1" class="step-card">
     <span class="step-badge">STEP 1</span>
@@ -52,7 +60,7 @@
     </div>
     <div class="input-group">
       <label for="shopee-id">蝦皮帳號</label>
-      <input type="text" id="shopee-id" placeholder="請輸入蝦皮帳號（英文/數字）">
+      <input type="text" id="shopee-id" placeholder="請輸入你的蝦皮帳號(認帳號領獎喔)">
     </div>
     <button id="btn-to-step2" class="btn btn-primary">下一步：進入求籤筒 👉</button>
   </div>
@@ -71,7 +79,7 @@
       <div id="f-title" class="fortune-title">荷包守門員</div>
       <div id="f-text" class="fortune-text">財神說：買這件才叫省錢！</div>
       <button id="btn-click-shopee" class="btn btn-pink">👉 偷看神明欽點省錢好物</button>
-      <div class="hint-text">✨ 點擊查看今日神明推薦好物並停留幾秒，返回頁面立即揭曉是否中獎！</div>
+      <div class="hint-text">點擊查看今日推薦好物，返回頁面立即揭曉是否中獎！</div>
     </div>
   </div>
 
@@ -80,7 +88,7 @@
 
 <script>
   // ====== 把剛剛複製的 /exec 網址貼在下面雙引號裡面 ======
-  const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwPPCeQKUGsKmh4NnSDVJRTBuAvShPESmkUxGXcRvueZMqs985Khszgi1l-GECPI8OQZg/exec";
+  const GAS_API_URL = "請貼上你的AppsScript網址";
   // ======================================================
 
   const step1 = document.getElementById('step-1'), step2 = document.getElementById('step-2'), step3 = document.getElementById('step-3'), resultBox = document.getElementById('result-box');
