@@ -144,7 +144,7 @@
 
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState === 'visible' && leaveTimestamp > 0 && !hasRevealed && !isRevealing) {
-      if ((Date.now() - leaveTimestamp) / 1000 < 4) { leaveTimestamp = 0; return alert("神明還沒看清楚你的誠意喔！\n請點擊按鈕逛好逛滿再回來解籤！"); }
+      if ((Date.now() - leaveTimestamp) / 1000 < 4) { leaveTimestamp = 0; return alert("還沒看清楚你的誠意喔！\n請點擊按鈕逛好逛滿再回來解籤！"); }
       isRevealing = true; btnClickShopee.disabled = true; btnClickShopee.textContent = "🔮 解籤開獎中，請稍候...";
       try {
         const response = await fetch(GAS_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'reveal', lineName: lineNameInput.value.trim(), shopeeId: shopeeIdInput.value.trim() }) });
