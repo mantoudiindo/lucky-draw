@@ -24,7 +24,7 @@
     .btn-primary { background: linear-gradient(90deg, #8b5cf6, #6d28d9); color: white; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25); }
     .btn-pink { background: linear-gradient(90deg, #ec4899, #f43f5e); color: white; box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25); }
     .btn:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; box-shadow: none; }
-    <div class="shaker-box"><div id="tube-icon" class="tube-icon"><img src="tube.gif" alt="專屬籤筒" style="width: 180px; height: auto;"></div></div>
+    <div class="shaker-box" style="display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 10px 0;"><div id="tube-icon" class="tube-icon" style="display: flex; justify-content: center; align-items: center; width: 100%; mix-blend-mode: multiply;"><img src="tube.gif" alt="專屬籤筒" style="width: 260px; max-width: none; height: auto; margin: -25px auto; display: block; mix-blend-mode: multiply; transform: translateX(0px);"></div></div>
     .tube-icon { font-size: 4.5rem; display: inline-block; user-select: none; }
     .shaking { animation: shakeTube 0.4s infinite ease-in-out; }
     @keyframes shakeTube { 0% { transform: rotate(0deg); } 25% { transform: rotate(-16deg) translateY(-4px); } 50% { transform: rotate(0deg); } 75% { transform: rotate(16deg) translateY(-4px); } 100% { transform: rotate(0deg); } }
@@ -148,19 +148,21 @@
         if (res.status === 'already_played') { resultBox.className = 'result-box res-lose'; resultBox.textContent = res.message; }
         else if (res.status === 'revealed') {
 if (res.isWin) {
-            const lineNameVal = lineNameInput.value.trim();
-            const shopeeIdVal = shopeeIdInput.value.trim();
-            resultBox.className = 'result-box res-win';
-            resultBox.innerHTML = `
-              <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 8px;">🎊 恭喜獲得今日小確幸</div>
-              <img src="win.gif" alt="中獎動畫" style="width: 150px; max-width: 100%; height: auto; margin: 4px auto 8px auto; display: block; mix-blend-mode: multiply;" onerror="this.style.display='none'">
-              <div style="background: #ffffff; border: 1.5px dashed #f59e0b; border-radius: 12px; padding: 10px 12px; margin: 8px 0; text-align: left; font-size: 0.92rem; color: #451a03;">
-                <div><strong>LINE 社群名稱：</strong>${lineNameVal}</div>
-                <div style="margin-top: 4px;"><strong>蝦皮帳號：</strong>${shopeeIdVal}</div>
-              </div>
-             <small style="display: block; margin-top: 8px; font-weight: 600;">請截圖此畫面，聊聊饅頭領小驚喜！僅限當日有效</small>
-            `;
-          } else {
+       const lineNameVal = lineNameInput.value.trim();
+       const shopeeIdVal = shopeeIdInput.value.trim();
+       const todayDisplay = new Date().toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' });
+       resultBox.className = 'result-box res-win';
+       resultBox.innerHTML = `
+         <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">🎊 恭喜獲得今日小確幸</div>
+         <img src="win.gif" alt="中獎動畫" style="width: 280px; max-width: 100%; height: auto; margin: 4px auto 8px auto; display: block; mix-blend-mode: multiply;" onerror="this.style.display='none'">
+         <div style="background: #ffffff; border: 1.5px dashed #f59e0b; border-radius: 12px; padding: 10px 12px; margin: 8px 0; text-align: left; font-size: 0.92rem; color: #451a03;">
+           <div><strong>中獎日期：</strong>${todayDisplay}</div>
+           <div style="margin-top: 4px;"><strong>LINE 社群名稱：</strong>${lineNameVal}</div>
+           <div style="margin-top: 4px;"><strong>蝦皮帳號：</strong>${shopeeIdVal}</div>
+         </div>
+         <small style="display: block; margin-top: 8px; font-weight: 600;">請截圖此畫面，聊聊饅頭領小驚喜！僅限當日有效</small>
+       `;
+     } else {
          resultBox.className = 'result-box res-lose';
          resultBox.innerHTML = `🧧 <strong>好運加持！今日雖然沒有抽中實體獎</strong><br><small>別氣餒，明天再來求一支新籤，好運隨時降臨！</small>`;
        }
