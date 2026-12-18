@@ -53,14 +53,14 @@
 
   <div id="step-1" class="step-card">
     <span class="step-badge">STEP 1</span>
-    <div class="step-title">報上名來，準備求籤（每日限 1 次）</div>
+    <div class="step-title">來喔！準備求籤🙏</div>
     <div class="input-group">
       <label for="line-name">LINE 社群名稱</label>
       <input type="text" id="line-name" placeholder="請輸入你在群裡的顯示名稱">
     </div>
     <div class="input-group">
       <label for="shopee-id">蝦皮帳號</label>
-      <input type="text" id="shopee-id" placeholder="請輸入你的蝦皮帳號(認帳號領獎喔)">
+      <input type="text" id="shopee-id" placeholder="請輸入你的蝦皮帳號（認帳號領獎喔）">
     </div>
     <button id="btn-to-step2" class="btn btn-primary">下一步：進入求籤筒 👉</button>
   </div>
@@ -69,7 +69,7 @@
     <span class="step-badge">STEP 2</span>
     <div class="step-title" style="text-align:center;">誠心點擊下方按鈕搖動籤筒！</div>
 <div class="shaker-box" style="display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 10px 0;"><div id="tube-icon" class="tube-icon" style="display: flex; justify-content: center; align-items: center; mix-blend-mode: multiply;"><img src="tube.gif" alt="專屬籤筒" style="width: 260px; max-width: none; height: auto; margin: -25px 0; mix-blend-mode: multiply; transform: translateX(18px);"></div></div>
-    <button id="btn-shake" class="btn btn-primary">🎲 搖一搖，抽出今日幸運籤！</button>
+    <button id="btn-shake" class="btn btn-primary">🎋搖一搖，抽出今日幸運籤！</button>
   </div>
 
   <div id="step-3" class="step-card hidden">
@@ -128,7 +128,7 @@
         step2.classList.add('hidden'); step3.classList.remove('hidden');
       } else throw new Error(res.message || '抽籤失敗');
     } catch (err) {
-      tubeIcon.classList.remove('shaking'); alert("發生錯誤：" + err.message); btnShake.disabled = false; btnShake.textContent = "🎲 搖一搖，抽出今日幸運籤！";
+      tubeIcon.classList.remove('shaking'); alert("發生錯誤：" + err.message); btnShake.disabled = false; btnShake.textContent = "🎋搖一搖，抽出今日幸運籤！";
     }
   });
 
@@ -147,9 +147,20 @@
         btnClickShopee.textContent = "✅ 已完成解籤"; resultBox.classList.remove('hidden');
         if (res.status === 'already_played') { resultBox.className = 'result-box res-lose'; resultBox.textContent = res.message; }
         else if (res.status === 'revealed') {
-          if (res.isWin) {
+        if (res.isWin) {
+            const lineNameVal = lineNameInput.value.trim();
+            const shopeeIdVal = shopeeIdInput.value.trim();
             resultBox.className = 'result-box res-win';
-            resultBox.innerHTML = `🎊 <strong>太神啦！恭喜獲得今日幸運大獎！</strong><br>您的專屬兌獎序號：<br><span class="prize-code">${res.prizeCode}</span><br><small>請立即截圖此畫面（含社群名稱與序號）私訊兌獎！</small>`;
+            resultBox.innerHTML = `
+              <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 8px;">🎊 恭喜獲得今日小確幸</div>
+              <img src="win.gif" alt="中獎動畫" style="width: 150px; max-width: 100%; height: auto; margin: 4px auto 8px auto; display: block; mix-blend-mode: multiply;" onerror="this.style.display='none'">
+              <div style="background: #ffffff; border: 1.5px dashed #f59e0b; border-radius: 12px; padding: 10px 12px; margin: 8px 0; text-align: left; font-size: 0.92rem; color: #451a03;">
+                <div><strong>LINE 社群名稱：</strong>${lineNameVal}</div>
+                <div style="margin-top: 4px;"><strong>蝦皮帳號：</strong>${shopeeIdVal}</div>
+              </div>
+              <small style="display: block; margin-top: 8px; font-weight: 600;">請截圖此畫面，聊聊饅頭領小驚喜！僅限當日有效</small>
+            `;
+          } else {
           } else {
             resultBox.className = 'result-box res-lose';
             resultBox.innerHTML = `🧧 <strong>好運加持！今日雖然沒有抽中實體獎</strong><br><small>別氣餒，明天再來求一支新籤，好運隨時降臨！</small>`;
