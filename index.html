@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -61,14 +62,14 @@
 
     .step-badge {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: #ede9fe;
       color: #6d28d9;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.5px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .form-group {
@@ -124,27 +125,6 @@
       cursor: not-allowed;
     }
 
-    .btn-lucky {
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
-      color: #ffffff;
-      font-size: 1.02rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.22);
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      margin-top: 4px;
-    }
-
-    .btn-lucky:active {
-      transform: scale(0.98);
-    }
-
     .step-2-text {
       text-align: center;
       font-size: 1.02rem;
@@ -190,40 +170,85 @@
       animation: shake 0.55s ease-in-out infinite;
     }
 
-    .poem-card {
+    /* 圖一的紫色系列 ＋ 圖二的完整包覆排版 */
+    .fortune-card {
       background: #faf5ff;
-      border: 2px solid #e9d5ff;
+      border: 2.5px solid #c4b5fd;
       border-radius: 18px;
-      padding: 16px;
+      padding: 22px 18px 20px;
       text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.08);
+    }
+
+    .stick-no-badge {
+      display: inline-block;
+      padding: 4px 16px;
+      background: #ede9fe;
+      color: #6d28d9;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
       margin-bottom: 14px;
     }
 
     .poem-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #6d28d9;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #5b21b6;
       margin-bottom: 8px;
+      line-height: 1.25;
     }
 
     .poem-text {
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: #374151;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #3f3659;
       white-space: pre-line;
+      margin-bottom: 18px;
     }
 
-    .reveal-hint {
+    .btn-lucky {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: block;
       text-align: center;
-      font-size: 0.86rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.22);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-lucky:active {
+      transform: scale(0.98);
+    }
+
+    /* 點完好物後的灰色「✅ 已完成解籤」狀態 */
+    .btn-lucky.done {
+      background: #d1d5db;
       color: #6b7280;
-      margin: 10px 0 6px;
-      line-height: 1.45;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .fortune-hint {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #4b5563;
+      line-height: 1.65;
+      font-weight: 500;
     }
 
     .result-box {
-      margin-top: 12px;
-      padding: 16px;
+      margin-top: 14px;
+      padding: 18px 16px;
       border-radius: 18px;
       text-align: center;
       border: 2px solid #e9d5ff;
@@ -337,17 +362,18 @@
       <button type="button" class="btn-primary" id="btn-draw">🎋 搖一搖，抽出今日幸運籤！</button>
     </div>
 
-    <!-- STEP 3：顯示籤詩 + 點擊開運好物解籤開獎 -->
+    <!-- STEP 3：解籤開獎（淡紫色系 ＋ 完整包覆卡片） -->
     <div id="step-3" class="hidden">
-      <span class="step-badge">STEP 3</span>
-      <div class="poem-card">
+      <span class="step-badge">STEP 3 · 解籤開獎</span>
+      <div class="fortune-card">
+        <div id="stick-no-badge" class="stick-no-badge">第 01 籤</div>
         <div id="poem-title" class="poem-title">今日籤詩</div>
         <div id="poem-text" class="poem-text">誠心解籤中...</div>
-      </div>
-      <div id="reveal-area">
-        <div class="reveal-hint">點擊下方「開運好物」查看後，立即揭曉今日中獎結果 ✨</div>
         <a id="btn-lucky" href="#" target="_blank" rel="noopener" class="btn-lucky">👉 查看今日開運好物</a>
-        <button type="button" id="btn-reveal" class="btn-primary hidden" style="margin-top: 10px;">🎁 點我看開獎結果！</button>
+        <div class="fortune-hint">
+          點擊查看今日推薦好物<br>
+          返回頁面立即揭曉是否中獎！
+        </div>
       </div>
     </div>
 
@@ -372,13 +398,13 @@
     const btnNext = document.getElementById('btn-next');
     const btnDraw = document.getElementById('btn-draw');
     const btnLucky = document.getElementById('btn-lucky');
-    const btnReveal = document.getElementById('btn-reveal');
-    const revealArea = document.getElementById('reveal-area');
     const tubeIcon = document.getElementById('tube-icon');
 
     let userInfo = { lineName: '', shopeeId: '' };
     let currentStickNo = null;
     let hasClickedLucky = false;
+    let hasRevealed = false;
+    let isRevealing = false;
 
     btnNext.addEventListener('click', () => {
       const lineName = document.getElementById('lineName').value.trim();
@@ -401,6 +427,7 @@
       step2.classList.remove('hidden');
     });
 
+    // 第一階段：搖籤筒 (action: 'shake')
     btnDraw.addEventListener('click', async () => {
       error2.classList.add('hidden');
       btnDraw.disabled = true;
@@ -439,11 +466,13 @@
 
           const stick = data.stick;
           currentStickNo = stick.no;
+          const paddedNo = String(stick.no).padStart(2, '0');
 
           step2.classList.add('hidden');
           step3.classList.remove('hidden');
 
-          document.getElementById('poem-title').textContent = stick.title || ('第 ' + stick.no + ' 籤');
+          document.getElementById('stick-no-badge').textContent = '第 ' + paddedNo + ' 籤';
+          document.getElementById('poem-title').textContent = stick.title || ('第 ' + paddedNo + ' 籤');
           document.getElementById('poem-text').textContent = stick.text || '祝福你今天一切順心！';
           btnLucky.textContent = stick.btnText || '👉 查看今日開運好物';
           btnLucky.href = stick.url || 'https://s.shopee.tw/5fr2YgOHxL';
@@ -457,15 +486,20 @@
       }
     });
 
+    // 點擊好物按鈕後，標記為「已完成解籤」
     btnLucky.addEventListener('click', () => {
       hasClickedLucky = true;
-      btnReveal.classList.remove('hidden');
+      btnLucky.classList.add('done');
+      btnLucky.textContent = '✅ 已完成解籤';
     });
 
-    btnReveal.addEventListener('click', async () => {
-      if (!hasClickedLucky || !currentStickNo) return;
-      btnReveal.disabled = true;
-      btnReveal.textContent = '誠心開獎中...';
+    // 第二階段：返回頁面時自動開獎並寫入紀錄
+    async function triggerReveal() {
+      if (!hasClickedLucky || hasRevealed || isRevealing || !currentStickNo) return;
+      isRevealing = true;
+
+      resultBox.classList.remove('hidden', 'win');
+      resultBox.innerHTML = '<div class="result-desc">誠心開獎中，請稍候...</div>';
 
       try {
         const res = await fetch(GAS_URL, {
@@ -479,23 +513,19 @@
           })
         });
         const data = await res.json();
+        hasRevealed = true;
+        isRevealing = false;
 
         if (data.status === 'already_played') {
-          revealArea.classList.add('hidden');
-          resultBox.classList.remove('hidden', 'win');
           resultBox.innerHTML = '<div class="result-title">🌸 今天已經抽過囉！</div><div class="result-desc">' + data.message + '</div>';
           return;
         }
 
         if (data.status !== 'revealed') {
-          btnReveal.disabled = false;
-          btnReveal.textContent = '🎁 點我看開獎結果！';
-          alert(data.message || '開獎失敗，請稍後再試一次！');
+          hasRevealed = false;
+          resultBox.innerHTML = '<div class="result-desc">' + (data.message || '開獎失敗，請重新整理再試一次！') + '</div>';
           return;
         }
-
-        revealArea.classList.add('hidden');
-        resultBox.classList.remove('hidden', 'win');
 
         if (data.isWin) {
           resultBox.classList.add('win');
@@ -515,10 +545,19 @@
             '<div class="result-desc">今天差一點點就中獎了，明天再來試試手氣吧！</div>';
         }
       } catch (err) {
-        btnReveal.disabled = false;
-        btnReveal.textContent = '🎁 點我看開獎結果！';
-        alert('連線有點忙碌，請稍後再試一次喔！');
+        isRevealing = false;
+        resultBox.innerHTML = '<div class="result-desc">連線有點忙碌，請稍後再切回頁面試試喔！</div>';
       }
+    }
+
+    // 偵測使用者從蝦皮／好物連結切換回頁面
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        triggerReveal();
+      }
+    });
+    window.addEventListener('focus', () => {
+      triggerReveal();
     });
   </script>
 </body>
