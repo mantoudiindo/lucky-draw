@@ -6,9 +6,9 @@
   <title>每日毫無科學根據籤筒</title>
   <style>
     * {
-   box-sizing: border-box;
-   -webkit-tap-highlight-color: transparent;
- }
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
@@ -363,10 +363,14 @@
     <div id="result-box" class="result-box hidden"></div>
 
     <div class="footer-chat">
-  <a href="https://s.shopee.tw/9V3vj8MLiK">
-    <img src="chat.gif" alt="">
-  </a>
-</div>
+      <div class="footer-chat">
+      <a href="https://s.shopee.tw/9V3vj8MLiK" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">
+        <img src="chat.gif" alt="">
+      </a>
+    </div>
+        <img src="chat.gif" alt="">
+      </a>
+    </div>
   </div>
 
   <script>
@@ -468,10 +472,16 @@
       }
     });
 
-    btnLucky.addEventListener('click', () => {
+    btnLucky.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (hasClickedLucky) return;
       hasClickedLucky = true;
       btnLucky.classList.add('done');
       btnLucky.textContent = '✅ 已完成解籤';
+      const targetUrl = btnLucky.getAttribute('href');
+      if (targetUrl && targetUrl !== '#') {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }
     });
 
     async function triggerReveal() {
