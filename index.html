@@ -260,11 +260,12 @@
     }
 
     .result-box img {
-      width: 160px;
-      height: auto;
-      margin: 0 auto 10px;
-      display: block;
-    }
+   width: 160px;
+   height: auto;
+   margin: 0 auto 10px;
+   display: block;
+   mix-blend-mode: multiply;
+ }
 
     .result-title {
       font-size: 1.2rem;
@@ -527,17 +528,19 @@
         }
 
         if (data.isWin) {
+          const now = new Date();
+          const todayStr = now.getFullYear() + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + String(now.getDate()).padStart(2, '0');
           resultBox.classList.add('win');
           resultBox.innerHTML =
             '<img src="win.gif" alt="中獎">' +
-            '<div class="result-title">🎉 恭喜你中獎啦！</div>' +
-            '<div class="result-desc">' +
-              '領獎序號：<br>' +
-              '<span class="prize-code">' + data.prizeCode + '</span><br>' +
-              'LINE 名稱：' + userInfo.lineName + '<br>' +
+            '<div class="result-title" style="font-size: 1.45rem; margin-bottom: 10px;">🎉 恭喜你中獎啦！</div>' +
+            '<div class="result-desc" style="font-size: 1.08rem; font-weight: 700; line-height: 1.9; color: #374151; margin-top: 6px;">' +
+              'LINE名稱：' + userInfo.lineName + '<br>' +
               '蝦皮帳號：' + userInfo.shopeeId + '<br>' +
-              '<span style="display:inline-block;margin-top:6px;font-size:0.84rem;color:#be185d;">請截圖此畫面回傳領獎喔！</span>' +
+              '今日日期：' + todayStr + '<br>' +
+              '<span style="display:inline-block; margin-top:12px; font-size:1rem; font-weight:800; color:#be185d; line-height:1.6;">請截圖此畫面，並聊聊饅頭領蝦蝦喔！<br>僅限當日有效</span>' +
             '</div>';
+        }
         } else {
           resultBox.innerHTML =
             '<div class="result-title">🌸 謝謝參與！</div>' +
