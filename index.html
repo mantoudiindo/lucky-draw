@@ -268,3 +268,124 @@
       <span class="step-badge">STEP 1</span>
       <div class="form-group">
         <label for="lineName">LINE 社群名稱
+          <input type="text" id="lineName" placeholder="請輸入你在群裡的顯示名稱" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="shopeeId">蝦皮帳號</label>
+        <input type="text" id="shopeeId" placeholder="請輸入你的蝦皮帳號（認帳號領獎喔）" autocomplete="off">
+      </div>
+      <div id="error-1" class="error-msg hidden"></div>
+      <button type="button" class="btn-primary" id="btn-next">下一步，準備搖籤筒 ✨</button>
+    </div>
+
+    <!-- STEP 2：搖動籤筒 -->
+    <div id="step-2" class="hidden">
+      <span class="step-badge">STEP 2</span>
+      <div class="step-2-text">誠心點擊下方按鈕搖動籤筒！</div>
+      <div class="shaker-box">
+        <div id="tube-icon" class="tube-icon">
+          <img src="tube.gif" alt="專屬籤筒">
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="btn-draw">🎋 搖一搖，抽出今日幸運籤！</button>
+    </div>
+
+    <!-- STEP 3：顯示籤詩 -->
+    <div id="step-3" class="hidden">
+      <span class="step-badge">STEP 3</span>
+      <div class="poem-card">
+        <div id="poem-title" class="poem-title">今日籤詩</div>
+        <div id="poem-text" class="poem-text">誠心解籤中...</div>
+      </div>
+    </div>
+
+    <!-- 開獎結果（中獎 / 未中獎） -->
+    <div id="result-box" class="result-box hidden"></div>
+
+    <!-- 固定在所有頁面最底部的「聊聊饅頭」小按鈕 -->
+    <div class="footer-chat">
+      <a href="https://s.shopee.tw/9V3vj8MLiK" target="_blank">💬 聊聊饅頭</a>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwPPCeQKUGsKmh4NnSDVJRTBuAvShPESmkUxGXcRvueZMqs985Khszgi1l-GECPI8OQZg/exec';
+
+    const step1 = document.getElementById('step-1');
+    const step2 = document.getElementById('step-2');
+    const step3 = document.getElementById('step-3');
+    const resultBox = document.getElementById('result-box');
+    const error1 = document.getElementById('error-1');
+    const btnNext = document.getElementById('btn-next');
+    const btnDraw = document.getElementById('btn-draw');
+    const tubeIcon = document.getElementById('tube-icon');
+
+    let userInfo = { lineName: '', shopeeId: '' };
+
+    btnNext.addEventListener('click', () => {
+      const lineName = document.getElementById('lineName').value.trim();
+      const shopeeId = document.getElementById('shopeeId').value.trim();
+
+      if (!lineName || !shopeeId) {
+        error1.textContent = '請先填寫 LINE 社群名稱與蝦皮帳號喔！';
+        error1.classList.remove('hidden');
+        return;
+      }
+
+      error1.classList.add('hidden');
+      userInfo = { lineName, shopeeId };
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+    });
+
+    btnDraw.addEventListener('click', async () => {
+      btnDraw.disabled = true;
+      btnDraw.textContent = '祈福搖籤中...';
+      tubeIcon.classList.add('shaking');
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(userInfo)
+        });
+        const data = await res.json();
+
+        setTimeout(() => {
+          tubeIcon.classList.remove('shaking');
+          step2.classList.add('hidden');
+          step3.classList.remove('hidden');
+
+          document.getElementById('poem-title').textContent = data.poemTitle || '今日幸運籤';
+          document.getElementById('poem-text').textContent = data.poem || data.message || '祝福你今天一切順心！';
+
+          resultBox.classList.remove('hidden', 'win');
+          if (data.isWin || data.win) {
+            resultBox.classList.add('win');
+            resultBox.innerHTML = `
+              <img src="win.gif" alt="中獎">
+              <div class="result-title">🎉 恭喜你中獎啦！</div>
+              <div class="result-desc">
+                獎項：<strong>${data.prize || '神秘好禮'}</strong><br>
+                LINE 名稱：${userInfo.lineName}<br>
+                蝦皮帳號：${userInfo.shopeeId}<br>
+                <span style="display:inline-block;margin-top:6px;font-size:0.84rem;color:#be185d;">請截圖此畫面回傳領獎喔！</span>
+              </div>
+            `;
+          } else {
+            resultBox.innerHTML = `
+              <div class="result-title">🌸 謝謝參與！</div>
+              <div class="result-desc">${data.message || '今天差一點點就中獎了，明天再來試試手氣吧！'}</div>
+            `;
+          }
+        }, 1200);
+      } catch (err) {
+        tubeIcon.classList.remove('shaking');
+        btnDraw.disabled = false;
+        btnDraw.textContent = '🎋 搖一搖，抽出今日幸運籤！';
+        alert('連線有點忙碌，請稍後再試一次喔！');
+      }
+    });
+  </script>
+</body>
+</html>
