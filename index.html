@@ -169,7 +169,6 @@
       animation: shake 0.55s ease-in-out infinite;
     }
 
-    /* 圖一的紫色系列 ＋ 圖二的完整包覆排版 */
     .fortune-card {
       background: #faf5ff;
       border: 2.5px solid #c4b5fd;
@@ -229,7 +228,6 @@
       transform: scale(0.98);
     }
 
-    /* 點完好物後的灰色「✅ 已完成解籤」狀態 */
     .btn-lucky.done {
       background: #d1d5db;
       color: #6b7280;
@@ -260,12 +258,12 @@
     }
 
     .result-box img {
-   width: 160px;
-   height: auto;
-   margin: 0 auto 10px;
-   display: block;
-   mix-blend-mode: multiply;
- }
+      width: 160px;
+      height: auto;
+      margin: 0 auto 10px;
+      display: block;
+      mix-blend-mode: multiply;
+    }
 
     .result-title {
       font-size: 1.2rem;
@@ -282,19 +280,6 @@
       font-size: 0.92rem;
       color: #4b5563;
       line-height: 1.55;
-    }
-
-    .prize-code {
-      display: inline-block;
-      margin: 8px 0 6px;
-      padding: 6px 14px;
-      background: #ffffff;
-      border: 2px dashed #ec4899;
-      border-radius: 10px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #be185d;
-      letter-spacing: 1px;
     }
 
     .error-msg {
@@ -328,13 +313,11 @@
 </head>
 <body>
   <div class="container">
-    <!-- 標題與娃娃區 -->
     <div class="header">
       <img src="title.gif" alt="娃娃">
       <h1>每日毫無科學根據籤筒</h1>
     </div>
 
-    <!-- STEP 1：填寫資料 -->
     <div id="step-1">
       <span class="step-badge">STEP 1</span>
       <div class="form-group">
@@ -349,7 +332,6 @@
       <button type="button" class="btn-primary" id="btn-next">下一步，準備搖籤筒 ✨</button>
     </div>
 
-    <!-- STEP 2：搖動籤筒 -->
     <div id="step-2" class="hidden">
       <span class="step-badge">STEP 2</span>
       <div class="step-2-text">誠心點擊下方按鈕搖動籤筒！</div>
@@ -362,14 +344,13 @@
       <button type="button" class="btn-primary" id="btn-draw">🎋 搖一搖，抽出今日幸運籤！</button>
     </div>
 
-    <!-- STEP 3：解籤開獎（淡紫色系 ＋ 完整包覆卡片） -->
     <div id="step-3" class="hidden">
       <span class="step-badge">STEP 3 · 解籤開獎</span>
       <div class="fortune-card">
         <div id="stick-no-badge" class="stick-no-badge">第 01 籤</div>
         <div id="poem-title" class="poem-title">今日籤詩</div>
         <div id="poem-text" class="poem-text">誠心解籤中...</div>
-        <a id="btn-lucky" href="#"  class="btn-lucky">👉 查看今日開運好物</a>
+        <a id="btn-lucky" href="#" class="btn-lucky">👉 查看今日開運好物</a>
         <div class="fortune-hint">
           點擊查看今日推薦好物<br>
           返回頁面立即揭曉是否中獎！
@@ -377,10 +358,8 @@
       </div>
     </div>
 
-    <!-- 開獎結果（中獎 / 未中獎 / 已抽過） -->
     <div id="result-box" class="result-box hidden"></div>
 
-    <!-- 固定在所有頁面最底部的「聊聊饅頭」小按鈕 -->
     <div class="footer-chat">
       <a href="https://s.shopee.tw/9V3vj8MLiK" target="_blank" rel="noopener">💬 聊聊饅頭</a>
     </div>
@@ -427,7 +406,6 @@
       step2.classList.remove('hidden');
     });
 
-    // 第一階段：搖籤筒 (action: 'shake')
     btnDraw.addEventListener('click', async () => {
       error2.classList.add('hidden');
       btnDraw.disabled = true;
@@ -486,14 +464,12 @@
       }
     });
 
-    // 點擊好物按鈕後，標記為「已完成解籤」
     btnLucky.addEventListener('click', () => {
       hasClickedLucky = true;
       btnLucky.classList.add('done');
       btnLucky.textContent = '✅ 已完成解籤';
     });
 
-    // 第二階段：返回頁面時自動開獎並寫入紀錄
     async function triggerReveal() {
       if (!hasClickedLucky || hasRevealed || isRevealing || !currentStickNo) return;
       isRevealing = true;
@@ -540,7 +516,6 @@
               '今日日期：' + todayStr + '<br>' +
               '<span style="display:inline-block; margin-top:12px; font-size:1rem; font-weight:800; color:#be185d; line-height:1.6;">請截圖此畫面，並聊聊饅頭領蝦蝦喔！<br>僅限當日有效</span>' +
             '</div>';
-        }
         } else {
           resultBox.innerHTML =
             '<div class="result-title">🌸 謝謝參與！</div>' +
@@ -552,7 +527,6 @@
       }
     }
 
-    // 偵測使用者從蝦皮／好物連結切換回頁面
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         triggerReveal();
