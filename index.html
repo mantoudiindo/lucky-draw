@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -401,7 +402,6 @@
       step2.classList.remove('hidden');
     });
 
-    // 第一階段：搖籤筒 (action: 'shake')
     btnDraw.addEventListener('click', async () => {
       error2.classList.add('hidden');
       btnDraw.disabled = true;
@@ -426,10 +426,7 @@
           if (data.status === 'already_played') {
             step2.classList.add('hidden');
             resultBox.classList.remove('hidden', 'win');
-            resultBox.innerHTML = `
-              <div class="result-title">🌸 今天已經抽過囉！</div>
-              <div class="result-desc">${data.message}</div>
-            `;
+            resultBox.innerHTML = '<div class="result-title">🌸 今天已經抽過囉！</div><div class="result-desc">' + data.message + '</div>';
             return;
           }
 
@@ -447,7 +444,7 @@
           step2.classList.add('hidden');
           step3.classList.remove('hidden');
 
-          document.getElementById('poem-title').textContent = stick.title || `第 ${stick.no} 籤`;
+          document.getElementById('poem-title').textContent = stick.title || ('第 ' + stick.no + ' 籤');
           document.getElementById('poem-text').textContent = stick.text || '祝福你今天一切順心！';
           btnLucky.textContent = stick.btnText || '👉 查看今日開運好物';
           btnLucky.href = stick.url || 'https://s.shopee.tw/5fr2YgOHxL';
@@ -461,13 +458,11 @@
       }
     });
 
-    // 點擊開運好物連結後，顯示「點我看開獎結果」按鈕
     btnLucky.addEventListener('click', () => {
       hasClickedLucky = true;
       btnReveal.classList.remove('hidden');
     });
 
-    // 第二階段：開獎並寫入紀錄 (action: 'reveal')
     btnReveal.addEventListener('click', async () => {
       if (!hasClickedLucky || !currentStickNo) return;
       btnReveal.disabled = true;
@@ -489,10 +484,7 @@
         if (data.status === 'already_played') {
           revealArea.classList.add('hidden');
           resultBox.classList.remove('hidden', 'win');
-          resultBox.innerHTML = `
-            <div class="result-title">🌸 今天已經抽過囉！</div>
-            <div class="result-desc">${data.message}</div>
-          `;
+          resultBox.innerHTML = '<div class="result-title">🌸 今天已經抽過囉！</div><div class="result-desc">' + data.message + '</div>';
           return;
         }
 
@@ -508,16 +500,27 @@
 
         if (data.isWin) {
           resultBox.classList.add('win');
-          resultBox.innerHTML = `
-            <img src="win.gif" alt="中獎">
-            <div class="result-title">🎉 恭喜你中獎啦！</div>
-            <div class="result-desc">
-              領獎序號：<br>
-              <span class="prize-code">${data.prizeCode}</span><br>
-              LINE 名稱：${userInfo.lineName}<br>
-              蝦皮帳號：${userInfo.shopeeId}<br>
-              <span style="display:inline-block;margin-top:6px;font-size:0.84rem;color:#be185d;">請截圖此畫面回傳領獎喔！</span>
-            </div>
-          `;
+          resultBox.innerHTML =
+            '<img src="win.gif" alt="中獎">' +
+            '<div class="result-title">🎉 恭喜你中獎啦！</div>' +
+            '<div class="result-desc">' +
+              '領獎序號：<br>' +
+              '<span class="prize-code">' + data.prizeCode + '</span><br>' +
+              'LINE 名稱：' + userInfo.lineName + '<br>' +
+              '蝦皮帳號：' + userInfo.shopeeId + '<br>' +
+              '<span style="display:inline-block;margin-top:6px;font-size:0.84rem;color:#be185d;">請截圖此畫面回傳領獎喔！</span>' +
+            '</div>';
         } else {
           resultBox.innerHTML =
+            '<div class="result-title">🌸 謝謝參與！</div>' +
+            '<div class="result-desc">今天差一點點就中獎了，明天再來試試手氣吧！</div>';
+        }
+      } catch (err) {
+        btnReveal.disabled = false;
+        btnReveal.textContent = '🎁 點我看開獎結果！';
+        alert('連線有點忙碌，請稍後再試一次喔！');
+      }
+    });
+  </script>
+</body>
+</html>
