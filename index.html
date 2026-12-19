@@ -504,7 +504,7 @@
           return;
         }
 
-       if (data.isWin) {
+        if (data.isWin) {
           const now = new Date();
           const todayStr = now.getFullYear() + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + String(now.getDate()).padStart(2, '0');
           resultBox.classList.add('win');
@@ -517,7 +517,6 @@
               todayStr + '<br>' +
               '<span style="display:inline-block; margin-top:10px; font-size:1rem; font-weight:800; color:#be185d; line-height:1.5;">請截圖此畫面，並聊聊饅頭領蝦蝦喔！<br>僅限當日有效</span>' +
             '</div>';
-        }
         } else {
           resultBox.innerHTML =
             '<div class="result-title">🌸 謝謝參與！</div>' +
