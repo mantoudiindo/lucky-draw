@@ -301,14 +301,15 @@
 
     .footer-chat a {
       display: inline-block;
-      padding: 8px 22px;
-      background: #fce7f3;
-      color: #be185d;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: bold;
       text-decoration: none;
-      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.08);
+    }
+
+    .footer-chat img {
+      width: 220px;        /* 圖片大小可自行調整，例如 180px ~ 260px */
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
   </style>
 </head>
@@ -323,11 +324,11 @@
       <span class="step-badge">STEP 1</span>
       <div class="form-group">
         <label for="lineName">LINE 社群名稱</label>
-        <input type="text" id="lineName" placeholder="請輸入你在群裡的顯示名稱" autocomplete="off">
+        <input type="text" id="lineName" placeholder="請輸入社群名稱" autocomplete="off">
       </div>
       <div class="form-group">
-        <label for="shopeeId">蝦皮帳號</label>
-        <input type="text" id="shopeeId" placeholder="請輸入你的蝦皮帳號（認帳號領獎喔）" autocomplete="off">
+        <label for="shopeeId">蝦皮帳號❤️認帳號領獎喔</label>
+        <input type="text" id="shopeeId" placeholder="請輸入完整的蝦皮帳號" autocomplete="off">
       </div>
       <div id="error-1" class="error-msg hidden"></div>
       <button type="button" class="btn-primary" id="btn-next">下一步，準備搖籤筒 ✨</button>
@@ -351,7 +352,7 @@
         <div id="stick-no-badge" class="stick-no-badge">第 01 籤</div>
         <div id="poem-title" class="poem-title">今日籤詩</div>
         <div id="poem-text" class="poem-text">誠心解籤中...</div>
-        <a id="btn-lucky" href="#" class="btn-lucky">👉 查看今日開運好物</a>
+        <a id="btn-lucky" href="#" "_blank" rel="noopener" class="btn-lucky">👉 查看今日開運好物</a>
         <div class="fortune-hint">
           點擊查看今日推薦好物<br>
           返回頁面立即揭曉是否中獎！
@@ -362,8 +363,10 @@
     <div id="result-box" class="result-box hidden"></div>
 
     <div class="footer-chat">
-      <a href="https://s.shopee.tw/9V3vj8MLiK" target="_blank" rel="noopener">💬 聊聊饅頭</a>
-    </div>
+   <a href="https://s.shopee.tw/9V3vj8MLiK" target="_blank" rel="noopener">
+     <img src="chat.png" alt="聊聊饅頭">
+   </a>
+ </div>
   </div>
 
   <script>
