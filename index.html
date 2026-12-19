@@ -4,14 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>每日靈驗求籤筒</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=Huninn&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; }
+    *, *::before, *::after, body, button, input, h1, div, span, small, strong, p {
+      font-family: 'Huninn', 'Zen Maru Gothic', 'Chocolate Classical Sans', sans-serif !important;
+    }
     body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #f3e8ff 0%, #fae8ff 100%); display: flex; justify-content: center; align-items: center; padding: 24px 16px; }
     .container { position: relative; background: #ffffff; width: 100%; max-width: 420px; border-radius: 24px; padding: 24px 20px; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15); text-align: center; }
     .corner-sticker { position: absolute; top: -18px; right: -12px; width: 65px; height: auto; pointer-events: none; z-index: 10; }
     .top-mascot { width: 85px; height: auto; margin-bottom: 6px; display: inline-block; }
-    h1 { font-size: 1.45rem; color: #5b21b6; margin: 0 0 6px 0; }
-    .subtitle { font-size: 0.88rem; color: #6b7280; margin-bottom: 18px; line-height: 1.5; }
+    h1 { font-size: 1.45rem; color: #5b21b6; margin: 0; }
     .step-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; margin-bottom: 14px; text-align: left; }
     .step-badge { display: inline-block; background: #ede9fe; color: #6d28d9; font-size: 0.78rem; font-weight: bold; padding: 3px 10px; border-radius: 99px; margin-bottom: 6px; }
     .step-title { font-size: 0.95rem; font-weight: bold; color: #374151; margin-bottom: 12px; }
@@ -24,7 +29,6 @@
     .btn-primary { background: linear-gradient(90deg, #8b5cf6, #6d28d9); color: white; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25); }
     .btn-pink { background: linear-gradient(90deg, #ec4899, #f43f5e); color: white; box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25); }
     .btn:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; box-shadow: none; }
-   <div class="shaker-box" style="display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 10px 0 28px 0;"><div id="tube-icon" class="tube-icon" style="display: flex; justify-content: center; align-items: center; width: 100%; mix-blend-mode: multiply;"><img src="tube.gif" alt="專屬籤筒" style="width: 260px; max-width: none; height: auto; margin: -25px auto; display: block; mix-blend-mode: multiply; transform: translateX(-12px);"></div></div>
     .tube-icon { font-size: 4.5rem; display: inline-block; user-select: none; }
     .shaking { animation: shakeTube 0.4s infinite ease-in-out; }
     @keyframes shakeTube { 0% { transform: rotate(0deg); } 25% { transform: rotate(-16deg) translateY(-4px); } 50% { transform: rotate(0deg); } 75% { transform: rotate(16deg) translateY(-4px); } 100% { transform: rotate(0deg); } }
@@ -39,14 +43,6 @@
     .prize-code { display: inline-block; margin: 6px 0; padding: 6px 14px; background: #ffffff; border-radius: 8px; font-size: 1.25rem; font-weight: 800; color: #d97706; letter-spacing: 1px; }
     .hidden { display: none; }
   </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=Huninn&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after, body, button, input, h1, div, span, small, strong {
-    font-family: 'Huninn', 'Zen Maru Gothic', 'Chocolate Classical Sans', sans-serif !important;
-  }
-</style>
 </head>
 <body>
 <div class="container">
@@ -56,8 +52,14 @@
   <!-- 標題上方可愛小圖（若尚未上傳圖片會自動隱藏，不影響版面） -->
   <img src="mascot.png" alt="可愛小圖" class="top-mascot" onerror="this.style.display='none'">
 
-<h1 style="display: flex; align-items: center; justify-content: center; gap: 0;"><img src="title.gif" alt="籤筒" style="width: 90px; height: auto; margin-left: -18px; margin-right: -12px; mix-blend-mode: multiply; flex-shrink: 0;"><span>每日靈驗求籤筒</span></h1>
-  <div class="subtitle">準不準我不知道，但抽完籤有獎可以抽！</div>
+  <!-- 大娃娃圖＋右側雙行標題 -->
+  <div style="display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 18px;">
+    <img src="title.gif" alt="娃娃" style="width: 115px; height: auto; mix-blend-mode: multiply; flex-shrink: 0; margin: -10px -8px -10px -10px;">
+    <div style="text-align: left;">
+      <h1 style="margin: 0; font-size: 1.6rem; line-height: 1.25; color: #5b21b6;">每日靈驗求籤筒</h1>
+      <p style="margin: 4px 0 0 0; font-size: 0.85rem; color: #6b7280; line-height: 1.35;">準不準我不知道，但抽完籤有獎可以抽！</p>
+    </div>
+  </div>
 
   <div id="step-1" class="step-card">
     <span class="step-badge">STEP 1</span>
@@ -76,7 +78,11 @@
   <div id="step-2" class="step-card hidden">
     <span class="step-badge">STEP 2</span>
     <div class="step-title" style="text-align:center;">誠心點擊下方按鈕搖動籤筒！</div>
-<div class="shaker-box" style="display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 10px 0;"><div id="tube-icon" class="tube-icon" style="display: flex; justify-content: center; align-items: center; mix-blend-mode: multiply;"><img src="tube.gif" alt="專屬籤筒" style="width: 260px; max-width: none; height: auto; margin: -25px 0; mix-blend-mode: multiply; transform: translateX(-6px);"></div></div>
+    <div class="shaker-box" style="display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 10px 0 32px 0;">
+      <div id="tube-icon" class="tube-icon" style="display: flex; justify-content: center; align-items: center; width: 100%; mix-blend-mode: multiply;">
+        <img src="tube.gif" alt="專屬籤筒" style="width: 260px; max-width: none; height: auto; margin: -25px auto 0 auto; display: block; mix-blend-mode: multiply; transform: translateX(-6px);">
+      </div>
+    </div>
     <button id="btn-shake" class="btn btn-primary">🎋搖一搖，抽出今日幸運籤！</button>
   </div>
 
@@ -87,7 +93,7 @@
       <div id="f-title" class="fortune-title">荷包守門員</div>
       <div id="f-text" class="fortune-text">財神說：買這件才叫省錢！</div>
       <button id="btn-click-shopee" class="btn btn-pink">👉 偷看神明欽點省錢好物</button>
-     <div style="text-align: center; line-height: 1.6; margin-top: 20px;">點擊查看今日推薦好物<br>返回頁面立即揭曉是否中獎！</div>
+      <div style="text-align: center; line-height: 1.6; margin-top: 20px;">點擊查看今日推薦好物<br>返回頁面立即揭曉是否中獎！</div>
     </div>
   </div>
 
@@ -143,43 +149,4 @@
   btnClickShopee.addEventListener('click', () => { if (!currentStick) return; leaveTimestamp = Date.now(); window.open(currentStick.url, '_blank'); });
 
   document.addEventListener('visibilitychange', async () => {
-    if (document.visibilityState === 'visible' && leaveTimestamp > 0 && !hasRevealed && !isRevealing) {
-      if ((Date.now() - leaveTimestamp) / 1000 < 4) { leaveTimestamp = 0; return alert("還沒看清楚你的誠意喔！\n請點擊按鈕逛好逛滿再回來解籤！"); }
-      isRevealing = true; btnClickShopee.disabled = true; btnClickShopee.textContent = "🔮 解籤開獎中，請稍候...";
-      try {
-        const response = await fetch(GAS_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'reveal', lineName: lineNameInput.value.trim(), shopeeId: shopeeIdInput.value.trim() }) });
-        const res = await response.json();
-        hasRevealed = true;
-        const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
-        localStorage.setItem('lotto_done_' + todayStr, 'true'); localStorage.setItem('lotto_stick_' + todayStr, String(currentStick.no));
-        btnClickShopee.textContent = "✅ 已完成解籤"; resultBox.classList.remove('hidden');
-        if (res.status === 'already_played') { resultBox.className = 'result-box res-lose'; resultBox.textContent = res.message; }
-        else if (res.status === 'revealed') {
-if (res.isWin) {
-       const lineNameVal = lineNameInput.value.trim();
-       const shopeeIdVal = shopeeIdInput.value.trim();
-       const todayDisplay = new Date().toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' });
-       resultBox.className = 'result-box res-win';
-       resultBox.innerHTML = `
-         <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">🎊 恭喜獲得今日小確幸</div>
-         <img src="win.gif" alt="中獎動畫" style="width: 280px; max-width: 100%; height: auto; margin: 4px auto 8px auto; display: block; mix-blend-mode: multiply;" onerror="this.style.display='none'">
-               <div style="background: #ffffff; border: 1.5px dashed #f59e0b; border-radius: 12px; padding: 10px 12px; margin: 8px 0; text-align: center; font-size: 0.92rem; color: #451a03;">
-             <div><strong>中獎日期：</strong>${todayDisplay}</div>
-             <div style="margin-top: 4px;"><strong>LINE 社群名稱：</strong>${lineNameVal}</div>
-             <div style="margin-top: 4px;"><strong>蝦皮帳號：</strong>${shopeeIdVal}</div>
-           </div>
-         <small style="display: block; margin-top: 8px; font-weight: 600;">請截圖此畫面，聊聊饅頭領小驚喜！僅限當日有效</small>
-       `;
-     } else {
-         resultBox.className = 'result-box res-lose';
-         resultBox.innerHTML = `🧧 <strong>好運加持！今日雖然沒有抽中獎</strong><br><small>別氣餒，明天再來求一支新籤，好運隨時降臨！</small>`;
-       }
-        } else throw new Error(res.message || '開獎異常');
-      } catch (err) {
-        isRevealing = false; btnClickShopee.disabled = false; btnClickShopee.textContent = currentStick.btnText; alert("開獎連線異常，請再試一次：" + err.message);
-      }
-    }
-  });
-</script>
-</body>
-</html>
+    if (document.visibilityState === 'visible' && leaveTimestamp
